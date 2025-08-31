@@ -1,5 +1,7 @@
 # Uncomment this block to pass the first stage
 
+require "byebug"
+
 loop do
   $stdout.write("$ ")
 
@@ -8,6 +10,10 @@ loop do
 
   exit 0 if command == 'exit' && args[0] == '0'
 
-  $stdout.write("#{command}: command not found")
+  if command == 'echo'
+    $stdout.write(args.join(' '))
+  else
+    $stdout.write("#{command}: command not found")
+  end
   puts "\n"
 end

@@ -2,7 +2,7 @@
 
 # require "byebug"
 
-BUILTINS = ['echo', 'exit']
+BUILTINS = ['echo', 'exit', 'type']
 
 loop do
   $stdout.write('$ ')

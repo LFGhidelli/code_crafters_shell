@@ -8,4 +8,10 @@ loop do
 
   $stdout.write("#{command}: command not found")
   puts "\n"
+
+  $stdout.write('$ exit')
+  puts "\n"
+  command, *args = gets.chomp.split(" ")
+  break if command = 0
 end
+

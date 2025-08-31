@@ -1,6 +1,6 @@
 # Uncomment this block to pass the first stage
 
-require "byebug"
+# require "byebug"
 
 loop do
   $stdout.write("$ ")

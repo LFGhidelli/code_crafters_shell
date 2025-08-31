@@ -1,5 +1,4 @@
 # Uncomment this block to pass the first stage
-require "byebug"
 
 loop do
   $stdout.write("$ ")

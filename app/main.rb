@@ -13,7 +13,7 @@ loop do
   exit 0 if command == 'exit' && args[0] == '0'
 
   if command == 'type'
-    BUILTINS.include?(args[0]) ? $stdout.write("#{args[0]} is a shell builtin") : $stdout.write("#{args[0]}: command not found")
+    BUILTINS.include?(args[0]) ? $stdout.write("#{args[0]} is a shell builtin") : $stdout.write("#{args[0]}: not found")
   elsif command == 'echo'
     $stdout.write(args.join(' '))
   else

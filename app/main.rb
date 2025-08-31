@@ -1,4 +1,5 @@
 # Uncomment this block to pass the first stage
+require "byebug"
 
 loop do
   $stdout.write("$ ")
@@ -6,12 +7,8 @@ loop do
   # Wait for user input
   command, *args = gets.chomp.split(" ")
 
+  exit 0 if command == 'exit' && args[0] == '0'
+
   $stdout.write("#{command}: command not found")
   puts "\n"
-
-  $stdout.write('$ exit')
-  puts "\n"
-  command, *args = gets.chomp.split(" ")
-  break if command = 0
 end
-

@@ -1,7 +1,13 @@
 # Uncomment this block to pass the first stage
-$stdout.write("$ ")
 
-# Wait for user input
-command, *args = gets.chomp.split(" ")
+input = true
 
-$stdout.write("#{command}: command not found")
+while input
+  $stdout.write("$ ")
+  
+  # Wait for user input
+  command, *args = gets.chomp.split(" ")
+  
+  $stdout.write("#{command}: command not found")
+  puts ""
+end

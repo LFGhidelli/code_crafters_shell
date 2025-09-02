@@ -1,6 +1,6 @@
 # Uncomment this block to pass the first stage
 
-# require "byebug"
+require "byebug"
 
 BUILTINS = %w[echo exit type cmd].freeze
 
@@ -27,17 +27,21 @@ def exit_method(*args)
   exit 0 if command == 'exit' && args[0] == '0'
 end
 
-def file_in_path(args)
-  paths = ENV["PATH"].split(':')
+def file_in_path(cmd, path_env = ENV["PATH"])
+  return nil if cmd.nil? || cmd.empty?
 
-  paths.each do |dir|
-    next unless Dir.exist?(dir)
+  dirs = (path_env || "")
+          .split(File::PATH_SEPARATOR)      # ":" on Unix
+          .map { |d| d.empty? ? "." : d }   # empty means current dir
 
-    candidate = File.join(dir, args[0])
-    if File.file?(candidate) && File.executable?(candidate)
-      return candidate
-    end
-  end  
+  dirs.each do |dir|
+    next unless Dir.exist?(dir)              # PATH can include missing dirs
+    candidate = File.join(dir, cmd)
+    next unless File.file?(candidate)        # skip dirs
+    return candidate if File.executable?(candidate)
+  end
+
+  nil
 end
 
 loop do

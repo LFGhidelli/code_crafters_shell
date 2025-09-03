@@ -45,12 +45,12 @@ loop do
 
   exit 0 if command == 'exit'
 
+  system(command, *args) if system(command, *args)
+
   if command == 'type'
     type_method(*args)
   elsif command == 'echo'
     echo_method(*args)
-  elsif file_in_path(args)
-    system(command, *args)
   else
     $stdout.write("#{command}: command not found")
   end

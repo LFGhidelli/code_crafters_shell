@@ -39,7 +39,7 @@ def file_in_path(cmd, path_env = ENV['PATH'])
 end
 
 loop do
-  $stdout.write('$ ')
+  print('$ ')
   command, *args = gets.chomp.split(' ')
   # debugger
 
@@ -52,8 +52,6 @@ loop do
   elsif file_in_path(command)
     system(command, *args)
   else
-    $stdout.write("#{command}: not found") if ok.nil?
+    $stdout.write("#{command}: not found")
   end
-
-  puts
 end

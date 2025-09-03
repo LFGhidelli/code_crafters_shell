@@ -23,6 +23,8 @@ def exit_method(*args)
 end
 
 def file_in_path(cmd, path_env = ENV['PATH'])
+  return nil if cmd.nil? || cmd.empty?
+
   path_env.split(":").each do |dir|
     candidate = File.join(dir, cmd)
     return candidate if Dir.exist?(dir) && File.file?(candidate) && File.executable?(candidate)

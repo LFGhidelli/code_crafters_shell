@@ -49,7 +49,7 @@ loop do
     type_method(*args)
   elsif command == 'echo'
     echo_method(*args)
-  elsif file_in_path(cmd)
+  elsif file_in_path(command)
     system(command, *args)
   else
     $stdout.write("#{command}: not found") if ok.nil?

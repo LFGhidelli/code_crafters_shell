@@ -37,7 +37,7 @@ def file_in_path(cmd, path_env = ENV['PATH'])
 end
 
 loop do
-  $stdout.write('$')
+  $stdout.write('$ ')
   command, *args = gets.chomp.split(' ')
   # debugger
 

@@ -54,5 +54,5 @@ loop do
     $stdout.write("#{command}: not found") if ok.nil?
   end
 
-  puts "$"
+  puts "$ "
 end

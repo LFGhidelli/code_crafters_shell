@@ -1,6 +1,6 @@
 # require "byebug"
 
-BUILTINS = %w[echo exit type cmd].freeze
+BUILTINS = %w[echo exit type cmd pwd].freeze
 
 def type_method(*args)
   cmd = args[0]

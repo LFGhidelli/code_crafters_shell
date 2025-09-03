@@ -29,6 +29,8 @@ def file_in_path(cmd, path_env = ENV['PATH'])
     candidate = File.join(dir, cmd)
     return candidate if Dir.exist?(dir) && File.file?(candidate) && File.executable?(candidate)
   end
+
+  nil
 end
 
 loop do

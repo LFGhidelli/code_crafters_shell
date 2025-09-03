@@ -6,16 +6,16 @@ BUILTINS = %w[echo exit type cmd].freeze
 
 def type_method(*args)
   if BUILTINS.include?(args[0])
-    puts "#{args[0]} is a shell builtin"
+    $stdout.write("#{args[0]} is a shell builtin")
   elsif (path = file_in_path(args))
-    puts "#{args[0]} is #{path}"
+    $stdout.write("#{args[0]} is #{path}")
   else
-    puts "#{args[0]}: not found"
+    $stdout.write("#{args[0]}: not found")
   end
 end
 
 def echo_method(*args)
-  puts args.join(' ')
+  $stdout.write(args.join(' '))
 end
 
 def exit_method(*args)
@@ -34,6 +34,8 @@ def file_in_path(cmd, path_env = ENV['PATH'])
     next unless File.file?(candidate)
     return candidate if File.executable?(candidate)
   end
+
+  nil
 end
 
 loop do
@@ -50,6 +52,8 @@ loop do
   elsif file_in_path(command)
     system(command, *args)
   else
-    puts "#{command}: not found"
+    $stdout.write("#{command}: not found")
   end
+
+  puts
 end

@@ -23,7 +23,7 @@ def exit_method(*args)
 end
 
 def file_in_path(cmd, path_env = ENV['PATH'])
-  path_env.split(":").each do |dir|
+  path_env.split(':').each do |dir|
     candidate = File.join(dir, cmd)
     return candidate if Dir.exist?(dir) && File.file?(candidate) && File.executable?(candidate)
   end
@@ -31,9 +31,12 @@ def file_in_path(cmd, path_env = ENV['PATH'])
   nil
 end
 
+def pwd_method
+  puts __dir__
+end
+
 loop do
   print '$ '
-
   command, *args = gets.chomp.split(' ')
 
   exit 0 if command == 'exit'
@@ -44,6 +47,8 @@ loop do
     echo_method(*args)
   elsif file_in_path(command)
     system(command, *args)
+  elsif command == 'pwd'
+    pwd_method
   else
     puts "#{command}: not found"
   end

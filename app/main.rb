@@ -32,7 +32,7 @@ def file_in_path(cmd, path_env = ENV['PATH'])
 end
 
 def pwd_method
-  puts __dir__
+  puts Dir.getwd
 end
 
 loop do

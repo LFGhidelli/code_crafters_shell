@@ -45,14 +45,13 @@ loop do
 
   exit 0 if command == 'exit'
 
-  system(command, *args) if system(command, *args)
-
   if command == 'type'
     type_method(*args)
   elsif command == 'echo'
     echo_method(*args)
   else
-    $stdout.write("#{command}: command not found")
+    ok = system(command, *args)
+    $stdout.write("#{command}: not found") if ok.nil?
   end
 
   puts "\n"

@@ -43,14 +43,13 @@ loop do
   command, *args = gets.chomp.split(' ')
   # debugger
 
-
   exit 0 if command == 'exit'
 
   if command == 'type'
     type_method(*args)
   elsif command == 'echo'
     echo_method(*args)
-  elsif (path = file_in_path(args))
+  elsif file_in_path(args)
     system(command, *args)
   else
     $stdout.write("#{command}: command not found")

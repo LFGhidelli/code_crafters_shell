@@ -35,7 +35,7 @@ def file_in_path(cmd, path_env = ENV['PATH'])
     return candidate if File.executable?(candidate)
   end
 
-  nil
+  puts "\n"
 end
 
 loop do

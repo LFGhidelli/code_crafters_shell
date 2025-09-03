@@ -40,10 +40,8 @@ end
 
 loop do
   print "$ "
-  line = gets
-  break if line.nil?
 
-  command, *args = line.chomp.split(" ")
+  command, *args = gets.chomp.split(" ")
 
   exit 0 if command == "exit"
 

@@ -14,7 +14,7 @@ def type_method(*args)
 end
 
 def echo_method(*args)
-  puts args.join(" ")
+  puts args.join(' ')
 end
 
 def exit_method(*args)
@@ -23,8 +23,6 @@ def exit_method(*args)
 end
 
 def file_in_path(cmd, path_env = ENV['PATH'])
-  # return nil if cmd.nil? || cmd.empty?
-
   path_env.split(":").each do |dir|
     candidate = File.join(dir, cmd)
     return candidate if Dir.exist?(dir) && File.file?(candidate) && File.executable?(candidate)
@@ -34,15 +32,15 @@ def file_in_path(cmd, path_env = ENV['PATH'])
 end
 
 loop do
-  print "$ "
+  print '$ '
 
-  command, *args = gets.chomp.split(" ")
+  command, *args = gets.chomp.split(' ')
 
-  exit 0 if command == "exit"
+  exit 0 if command == 'exit'
 
-  if command == "type"
+  if command == 'type'
     type_method(*args)
-  elsif command == "echo"
+  elsif command == 'echo'
     echo_method(*args)
   elsif file_in_path(command)
     system(command, *args)

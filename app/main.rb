@@ -1,8 +1,8 @@
 # require "byebug"
 
-BUILTINS = %w[echo exit type cmd pwd].freeze
+BUILTINS = %w[echo exit type cmd pwd cd].freeze
 
-def type_method(*args)
+def type_command(*args)
   cmd = args[0]
   if BUILTINS.include?(cmd)
     puts "#{cmd} is a shell builtin"
@@ -13,11 +13,11 @@ def type_method(*args)
   end
 end
 
-def echo_method(*args)
+def echo_command(*args)
   puts args.join(' ')
 end
 
-def exit_method(*args)
+def exit_command(*args)
   code = args[0] ? args[0].to_i : 0
   exit code
 end
@@ -31,24 +31,40 @@ def file_in_path(cmd, path_env = ENV['PATH'])
   nil
 end
 
-def pwd_method
+def pwd_command
   puts Dir.getwd
+end
+
+def cd_command(*args)
+  # debugger
+  if args.empty?
+    Dir.chdir
+  else
+    begin
+      Dir.chdir(args.first)
+    rescue Errno::ENOENT
+      puts "cd: #{args.first}: No such file or directory"
+    end
+  end
 end
 
 loop do
   print '$ '
   command, *args = gets.chomp.split(' ')
-
+  # debugger
   exit 0 if command == 'exit'
 
   if command == 'type'
-    type_method(*args)
+    type_command(*args)
   elsif command == 'echo'
-    echo_method(*args)
+    echo_command(*args)
   elsif file_in_path(command)
     system(command, *args)
   elsif command == 'pwd'
-    pwd_method
+    pwd_command
+  elsif command == 'cd'
+    cd_command(*args)
+    # Dir.chdir
   else
     puts "#{command}: not found"
   end

@@ -37,7 +37,9 @@ end
 
 def cd_command(*args)
   # debugger
-  if args.empty?
+  # 
+
+  if args.empty? || args.first == '~'
     Dir.chdir
   else
     begin

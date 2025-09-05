@@ -1,4 +1,4 @@
-require "byebug"
+# require "byebug"
 
 BUILTINS = %w[echo exit type cmd pwd cd cat].freeze
 

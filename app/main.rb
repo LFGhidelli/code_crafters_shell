@@ -1,7 +1,7 @@
 # require "byebug"
 require 'shellwords'
 
-BUILTINS = %w[echo exit type cmd pwd cd cat].freeze
+BUILTINS = %w[echo exit type cmd pwd cd].freeze
 
 def type_command(args)
   cmd = args.first

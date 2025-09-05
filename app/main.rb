@@ -13,8 +13,12 @@ def type_command(*args)
   end
 end
 
-def echo_command(*args)
-  puts args.join(' ')
+def echo_command(command, args)
+  if args.include?("'")
+    puts parser(args)
+  else
+    puts args.join(" ")
+  end
 end
 
 def exit_command(*args)
@@ -36,9 +40,6 @@ def pwd_command
 end
 
 def cd_command(*args)
-  # debugger
-  # 
-
   if args.empty? || args.first == '~'
     Dir.chdir
   else
@@ -50,23 +51,49 @@ def cd_command(*args)
   end
 end
 
+def parser(args)
+  # space_index = command.index(" ")
+  # command_str = command[0...space_index]
+
+  # args = command[space_index + 1...]
+
+  args_no_quotes = ''
+
+  args.chars.each do |c|
+    if c != "'"
+      args_no_quotes += c
+    end
+  end
+
+  args_no_quotes
+end
+
 loop do
   print '$ '
-  command, *args = gets.chomp.split(' ')
-  # debugger
+  # command, *args = gets.chomp.split(' ')
+
+  command = gets.chomp
+
+  if command.include?("'")
+    space_index = command.index(" ")
+    args = command[space_index + 1..]
+    command = command[0...space_index]
+  else
+    command, *args = command.split(' ')
+  end
+
   exit 0 if command == 'exit'
 
   if command == 'type'
     type_command(*args)
   elsif command == 'echo'
-    echo_command(*args)
+    echo_command(command, args)
   elsif file_in_path(command)
     system(command, *args)
   elsif command == 'pwd'
     pwd_command
   elsif command == 'cd'
     cd_command(*args)
-    # Dir.chdir
   else
     puts "#{command}: not found"
   end

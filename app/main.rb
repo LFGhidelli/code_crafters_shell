@@ -1,6 +1,6 @@
 # require "byebug"
 
-BUILTINS = %w[echo exit type cmd pwd cd].freeze
+BUILTINS = %w[echo exit type cmd pwd cd cat].freeze
 
 def type_command(*args)
   cmd = args[0]
@@ -52,11 +52,6 @@ def cd_command(*args)
 end
 
 def parser(args)
-  # space_index = command.index(" ")
-  # command_str = command[0...space_index]
-
-  # args = command[space_index + 1...]
-
   args_no_quotes = ''
 
   args.chars.each do |c|

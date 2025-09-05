@@ -48,26 +48,29 @@ def cd_command(args)
 end
 
 def parser(command)
-  arr_command = ''
-  arr_args = ''
-  space_index = command.index(' ')
+  arr_command = ""
+  arr_args    = ""
+  space_index = command.index(" ")
 
+  # build command until first space
   command.chars.each do |c|
-    if c != ' '
-      arr_command += c
-    else
-      break
-    end
+    break if c == " "
+    arr_command += c
   end
 
   if space_index
-    command[command.index(' ') + 1..].chars.each do |c|
-      arr_args += c if c != "'"
+    remainder = command[space_index + 1..]
+
+    if remainder.include?("'")
+      arr_args = remainder.delete("'")
+    else
+      arr_args = remainder.split.join(" ")
     end
   end
 
   [arr_command, arr_args]
 end
+
 
 loop do
   print '$ '

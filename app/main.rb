@@ -1,9 +1,10 @@
 # require "byebug"
+require 'shellwords'
 
 BUILTINS = %w[echo exit type cmd pwd cd cat].freeze
 
 def type_command(args)
-  cmd = args
+  cmd = args.first
   if BUILTINS.include?(cmd)
     puts "#{cmd} is a shell builtin"
   elsif (path = file_in_path(cmd))
@@ -14,7 +15,7 @@ def type_command(args)
 end
 
 def echo_command(args)
-  puts args
+  puts args.join(' ')
 end
 
 def exit_command(args)
@@ -47,39 +48,36 @@ def cd_command(args)
   end
 end
 
-def parser(command)
-  arr_command = ""
-  arr_args    = ""
-  space_index = command.index(" ")
+# def parser(command)
+#   arr_command = ""
+#   arr_args    = ""
+#   space_index = command.index(" ")
 
-  # build command until first space
-  command.chars.each do |c|
-    break if c == " "
-    arr_command += c
-  end
+#   # build command until first space
+#   command.chars.each do |c|
+#     break if c == " "
+#     arr_command += c
+#   end
 
-  if space_index
-    remainder = command[space_index + 1..]
+#   if space_index
+#     remainder = command[space_index + 1..]
 
-    if remainder.include?("'")
-      arr_args = remainder.delete("'")
-    else
-      arr_args = remainder.split.join(" ")
-    end
-  end
+#     if remainder.include?("'")
+#       arr_args = remainder.delete("'")
+#     else
+#       arr_args = remainder.split.join(" ")
+#     end
+#   end
 
-  [arr_command, arr_args]
-end
-
+#   [arr_command, arr_args]
+# end
 
 loop do
   print '$ '
-  # command, *args = gets.chomp.split(' ')
-
-  command = gets.chomp
-
-  args = parser(command).last
-  command = parser(command).first
+  command, *args = Shellwords.split(gets.chomp)
+  # command = gets.chomp
+  # args = parser(command).last
+  # command = parser(command).first
 
   exit 0 if command == 'exit'
 

@@ -1,9 +1,9 @@
-# require "byebug"
+require "byebug"
 
 BUILTINS = %w[echo exit type cmd pwd cd cat].freeze
 
-def type_command(*args)
-  cmd = args[0]
+def type_command(args)
+  cmd = args
   if BUILTINS.include?(cmd)
     puts "#{cmd} is a shell builtin"
   elsif (path = file_in_path(cmd))
@@ -13,15 +13,11 @@ def type_command(*args)
   end
 end
 
-def echo_command(command, args)
-  if args.include?("'")
-    puts parser(args)
-  else
-    puts args.join(" ")
-  end
+def echo_command(args)
+  puts args
 end
 
-def exit_command(*args)
+def exit_command(args)
   code = args[0] ? args[0].to_i : 0
   exit code
 end
@@ -39,7 +35,7 @@ def pwd_command
   puts Dir.getwd
 end
 
-def cd_command(*args)
+def cd_command(args)
   if args.empty? || args.first == '~'
     Dir.chdir
   else
@@ -51,16 +47,26 @@ def cd_command(*args)
   end
 end
 
-def parser(args)
-  args_no_quotes = ''
+def parser(command)
+  arr_command = ''
+  arr_args = ''
+  space_index = command.index(' ')
 
-  args.chars.each do |c|
-    if c != "'"
-      args_no_quotes += c
+  command.chars.each do |c|
+    if c != ' '
+      arr_command += c
+    else
+      break
     end
   end
 
-  args_no_quotes
+  if space_index
+    command[command.index(' ') + 1..].chars.each do |c|
+      arr_args += c if c != "'"
+    end
+  end
+
+  [arr_command, arr_args]
 end
 
 loop do
@@ -69,26 +75,21 @@ loop do
 
   command = gets.chomp
 
-  if command.include?("'")
-    space_index = command.index(" ")
-    args = command[space_index + 1..]
-    command = command[0...space_index]
-  else
-    command, *args = command.split(' ')
-  end
+  args = parser(command).last
+  command = parser(command).first
 
   exit 0 if command == 'exit'
 
   if command == 'type'
-    type_command(*args)
+    type_command(args)
   elsif command == 'echo'
-    echo_command(command, args)
+    echo_command(args)
   elsif file_in_path(command)
-    system(command, *args)
+    system(command, args)
   elsif command == 'pwd'
     pwd_command
   elsif command == 'cd'
-    cd_command(*args)
+    cd_command(args)
   else
     puts "#{command}: not found"
   end

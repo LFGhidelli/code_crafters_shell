@@ -86,7 +86,7 @@ loop do
   elsif command == 'echo'
     echo_command(args)
   elsif file_in_path(command)
-    system(command, args)
+    system(command, *args)
   elsif command == 'pwd'
     pwd_command
   elsif command == 'cd'

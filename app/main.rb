@@ -1,4 +1,5 @@
-# require "byebug"
+require "byebug"
+
 require 'shellwords'
 
 BUILTINS = %w[echo exit type cmd pwd cd].freeze
@@ -48,43 +49,39 @@ def cd_command(args)
   end
 end
 
-# def parser(command)
-#   arr_command = ""
-#   arr_args    = ""
-#   space_index = command.index(" ")
+def parser(args)
+  if (idx = args.index('>')) || (idx = args.index('1>'))
+    file_name = args[idx + 1]
+    args = args[0...idx]
+  end
 
-#   # build command until first space
-#   command.chars.each do |c|
-#     break if c == " "
-#     arr_command += c
-#   end
+  [args, file_name]
+end
 
-#   if space_index
-#     remainder = command[space_index + 1..]
+def redirecting_command(file_name, args)
+  File.write(file_name, args.join)
+end
 
-#     if remainder.include?("'")
-#       arr_args = remainder.delete("'")
-#     else
-#       arr_args = remainder.split.join(" ")
-#     end
-#   end
-
-#   [arr_command, arr_args]
-# end
+def char_present?(char)
+  args.include?(char)
+end
 
 loop do
   print '$ '
   command, *args = Shellwords.split(gets.chomp)
-  # command = gets.chomp
-  # args = parser(command).last
-  # command = parser(command).first
+  cmd_args, file_name = parser(args)
 
   exit 0 if command == 'exit'
 
   if command == 'type'
     type_command(args)
   elsif command == 'echo'
-    echo_command(args)
+    debugger
+    if args.include?('>') || args.include?('1>')
+      redirecting_command(file_name, cmd_args)
+    else
+      echo_command(args)
+    end
   elsif file_in_path(command)
     system(command, *args)
   elsif command == 'pwd'

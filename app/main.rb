@@ -1,4 +1,4 @@
-require "byebug"
+# require "byebug"
 
 require 'shellwords'
 
@@ -59,7 +59,6 @@ def parser(args)
 end
 
 def redirecting_command(file_name, args)
-  debugger
   File.write(file_name, args.join + "\n")
 end
 
@@ -71,17 +70,16 @@ loop do
   print '$ '
   command, *args = Shellwords.split(gets.chomp)
   cmd_args, file_name = *parser(args)
-  debugger
+
   exit 0 if command == 'exit'
 
   if command == 'type'
-    type_command(args)
+    type_command(*cmd_args)
   elsif command == 'echo'
-    # debugger
-    if args.include?('>') || args.include?('1>')
+    if file_name
       redirecting_command(file_name, cmd_args)
     else
-      echo_command(args)
+      echo_command(cmd_args)
     end
   elsif file_in_path(command)
     if file_name
@@ -92,8 +90,9 @@ loop do
   elsif command == 'pwd'
     pwd_command
   elsif command == 'cd'
-    cd_command(args)
+    cd_command(cmd_args)
   else
     puts "#{command}: not found"
   end
 end
+

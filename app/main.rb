@@ -1,4 +1,4 @@
-require "byebug"
+# require "byebug"
 
 require 'shellwords'
 
@@ -76,7 +76,7 @@ loop do
   if command == 'type'
     type_command(args)
   elsif command == 'echo'
-    debugger
+    # debugger
     if args.include?('>') || args.include?('1>')
       redirecting_command(file_name, cmd_args)
     else

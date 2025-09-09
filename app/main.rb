@@ -59,7 +59,7 @@ def parser(args)
 end
 
 def redirecting_command(file_name, args)
-  File.write(file_name, args.join)
+  File.write(file_name, args.join + "\n")
 end
 
 def char_present?(char)

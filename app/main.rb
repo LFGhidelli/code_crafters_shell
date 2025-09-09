@@ -74,7 +74,7 @@ loop do
   exit 0 if command == 'exit'
 
   if command == 'type'
-    type_command(*args)
+    type_command(args)
   elsif command == 'echo'
     if file_name
       redirecting_command(file_name, cmd_args)

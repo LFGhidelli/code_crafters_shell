@@ -50,24 +50,24 @@ def cd_command(args)
 end
 
 def parser(args)
+  stdout_file = nil
+  stderr_file = nil
+
   if (idx = args.index('>')) || (idx = args.index('1>'))
-    file_name = args[idx + 1]
+    stdout_file = args[idx + 1]
     args = args[0...idx]
   end
-  [args, file_name]
+
+  if (idx = args.index('2>'))
+    stderr_file = args[idx + 1]
+    args = args[0...idx]
+  end
+
+  [args, stdout_file, stderr_file]
 end
 
 def redirecting_command(file_name, args)
   File.write(file_name, args.join + "\n")
-end
-
-def double_parser(args)
-  if (idx = args.index('2>'))
-    file_name = args[idx + 1]
-    args = args[0...idx]
-  end
-
-  [args, file_name]
 end
 
 loop do
@@ -79,22 +79,20 @@ loop do
   if command == 'type'
     type_command(args)
   elsif command == 'echo'
-    cmd_args, file_name = *parser(args)
-    if file_name
-      redirecting_command(file_name, cmd_args)
+    output = cmd_args.join(" ")
+    if stdout_file
+      File.write(stdout_file, output + "\n")
     else
-      echo_command(cmd_args.first)
+      puts output
     end
+    # ensure stderr file is created even if unused
+    File.write(stderr_file, "") if stderr_file
   elsif file_in_path(command)
-    if args.include?('2>')
-      cmd_args, file_name = double_parser(args)
-      system(command, *cmd_args, err: file_name)
-    elsif args.include?('>') || args.include?('1>')
-      cmd_args, file_name = double_parser(args)
-      system(command, *cmd_args, out: file_name)
-    else
-      system(command, *args)
-    end
+    out_file = stdout_file ? File.open(stdout_file, "w") : $stdout
+    err_file = stderr_file ? File.open(stderr_file, "w") : $stderr
+    system(command, *cmd_args, out: out_file, err: err_file)
+    out_file.close if stdout_file
+    err_file.close if stderr_file
   elsif command == 'pwd'
     pwd_command
   elsif command == 'cd'

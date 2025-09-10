@@ -1,4 +1,4 @@
-# require "byebug"
+require "byebug"
 
 require 'shellwords'
 
@@ -54,7 +54,6 @@ def parser(args)
     file_name = args[idx + 1]
     args = args[0...idx]
   end
-
   [args, file_name]
 end
 
@@ -62,30 +61,41 @@ def redirecting_command(file_name, args)
   File.write(file_name, args.join + "\n")
 end
 
-def char_present?(char)
-  args.include?(char)
+def double_parser(args)
+  if (idx = args.index('2>'))
+    file_name = args[idx + 1]
+    args = args[0...idx]
+  end
+
+  [args, file_name]
 end
 
 loop do
   print '$ '
   command, *args = Shellwords.split(gets.chomp)
-  cmd_args, file_name = *parser(args)
-
+  
   exit 0 if command == 'exit'
-
+  
   if command == 'type'
     type_command(args)
   elsif command == 'echo'
+    cmd_args, file_name = *parser(args)
     if file_name
       redirecting_command(file_name, cmd_args)
     else
       echo_command(cmd_args)
     end
   elsif file_in_path(command)
-    if file_name
-      system(command, *cmd_args, out: file_name)
+    
+    if args.include?('2>')
+      cmd_args, file_name = double_parser(args)
+      debugger
+      system(command, cmd_args.join, err: file_name)
+    elsif args.include?('>') || args.include?('1>')
+      cmd_args, file_name = double_parser(args)
+      system(command, cmd_args.join, out: file_name)
     else
-      system(command, *cmd_args)
+      system(command, *args)
     end
   elsif command == 'pwd'
     pwd_command

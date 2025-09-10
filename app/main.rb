@@ -90,10 +90,10 @@ loop do
     if args.include?('2>')
       cmd_args, file_name = double_parser(args)
       # debugger
-      system(command, cmd_args.join, err: file_name)
+      system(command, *cmd_args, err: file_name)
     elsif args.include?('>') || args.include?('1>')
       cmd_args, file_name = double_parser(args)
-      system(command, cmd_args.join, out: file_name)
+      system(command, *cmd_args, out: file_name)
     else
       system(command, *args)
     end

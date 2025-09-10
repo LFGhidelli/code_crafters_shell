@@ -66,18 +66,30 @@ def parser(args)
   [args, stdout_file, stderr_file]
 end
 
+
 def redirecting_command(file_name, args)
   File.write(file_name, args.join + "\n")
+end
+
+def double_parser(args)
+  if (idx = args.index('2>'))
+    file_name = args[idx + 1]
+    args = args[0...idx]
+  end
+
+  [args, file_name]
 end
 
 loop do
   print '$ '
   command, *args = Shellwords.split(gets.chomp)
-
   exit 0 if command == 'exit'
 
+  cmd_args, stdout_file, stderr_file = parser(args)
+
   if command == 'type'
-    type_command(args)
+    type_command(cmd_args)
+
   elsif command == 'echo'
     output = cmd_args.join(" ")
     if stdout_file
@@ -85,20 +97,23 @@ loop do
     else
       puts output
     end
-    # ensure stderr file is created even if unused
+    # ✅ always create stderr file if requested
     File.write(stderr_file, "") if stderr_file
+
   elsif file_in_path(command)
     out_file = stdout_file ? File.open(stdout_file, "w") : $stdout
     err_file = stderr_file ? File.open(stderr_file, "w") : $stderr
     system(command, *cmd_args, out: out_file, err: err_file)
     out_file.close if stdout_file
     err_file.close if stderr_file
+
   elsif command == 'pwd'
     pwd_command
+
   elsif command == 'cd'
     cd_command(cmd_args)
+
   else
     puts "#{command}: not found"
   end
 end
-

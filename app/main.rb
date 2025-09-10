@@ -50,7 +50,7 @@ def cd_command(args)
 end
 
 def parser(args)
-  if (idx = args.index('>')) || (idx = args.index('1>'))
+  if (idx = args.index('>')) || (idx = args.index('1>') || idx = args.index('2>'))
     file_name = args[idx + 1]
     args = args[0...idx]
   end
@@ -86,7 +86,6 @@ loop do
       echo_command(cmd_args)
     end
   elsif file_in_path(command)
-    
     if args.include?('2>')
       cmd_args, file_name = double_parser(args)
       # debugger

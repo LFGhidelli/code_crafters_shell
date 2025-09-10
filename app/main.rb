@@ -50,7 +50,7 @@ def cd_command(args)
 end
 
 def parser(args)
-  if (idx = args.index('>')) || (idx = args.index('1>') || idx = args.index('2>'))
+  if (idx = args.index('>')) || (idx = args.index('1>'))
     file_name = args[idx + 1]
     args = args[0...idx]
   end
@@ -73,9 +73,9 @@ end
 loop do
   print '$ '
   command, *args = Shellwords.split(gets.chomp)
-  
+
   exit 0 if command == 'exit'
-  
+
   if command == 'type'
     type_command(args)
   elsif command == 'echo'
@@ -88,7 +88,6 @@ loop do
   elsif file_in_path(command)
     if args.include?('2>')
       cmd_args, file_name = double_parser(args)
-      # debugger
       system(command, *cmd_args, err: file_name)
     elsif args.include?('>') || args.include?('1>')
       cmd_args, file_name = double_parser(args)

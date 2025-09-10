@@ -1,4 +1,4 @@
-require "byebug"
+# require "byebug"
 
 require 'shellwords'
 
@@ -89,7 +89,7 @@ loop do
     
     if args.include?('2>')
       cmd_args, file_name = double_parser(args)
-      debugger
+      # debugger
       system(command, cmd_args.join, err: file_name)
     elsif args.include?('>') || args.include?('1>')
       cmd_args, file_name = double_parser(args)

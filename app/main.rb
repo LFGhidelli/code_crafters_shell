@@ -1,4 +1,4 @@
-# require "byebug"
+require "byebug"
 
 require 'shellwords'
 
@@ -16,7 +16,7 @@ def type_command(args)
 end
 
 def echo_command(args)
-  puts args.join(' ')
+  puts args
 end
 
 def exit_command(args)
@@ -83,7 +83,7 @@ loop do
     if file_name
       redirecting_command(file_name, cmd_args)
     else
-      echo_command(cmd_args)
+      echo_command(cmd_args.first)
     end
   elsif file_in_path(command)
     if args.include?('2>')

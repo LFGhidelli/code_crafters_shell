@@ -8,7 +8,7 @@ require_relative 'echo'
 require_relative 'exit'
 require_relative 'pwd'
 require_relative 'type'
-require_relative './helpers/read_line'
+require_relative 'read_line'
 
 loop do
   input = Readline.readline("$ ", true)

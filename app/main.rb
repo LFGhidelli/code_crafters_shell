@@ -1,10 +1,10 @@
-require_relative '../app/commands/command'
-require_relative '../app/commands/external_commands'
-require_relative '../app/commands/cd'
-require_relative '../app/commands/echo'
-require_relative '../app/commands/exit'
-require_relative '../app/commands/pwd'
-require_relative '../app/commands/type'
+require_relative '../commands/command'
+require_relative '../commands/external_commands'
+require_relative '../commands/cd'
+require_relative '../commands/echo'
+require_relative '../commands/exit'
+require_relative '../commands/pwd'
+require_relative '../commands/type'
 
 loop do
   print '$ '

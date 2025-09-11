@@ -1,10 +1,10 @@
 require 'shellwords'
+require 'readline'
 # require 'byebug'
 
 class Command
   def self.for(args)
     cmd, *args = Shellwords.split(args)
-
     case cmd
     when 'echo'
       Echo.new(args)

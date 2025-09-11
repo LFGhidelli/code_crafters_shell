@@ -1,4 +1,3 @@
-require 'readline'
 # require 'byebug'
 
 require_relative 'command'

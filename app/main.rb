@@ -1,3 +1,4 @@
+require 'readline'
 # require 'byebug'
 
 require_relative 'command'
@@ -7,10 +8,16 @@ require_relative 'echo'
 require_relative 'exit'
 require_relative 'pwd'
 require_relative 'type'
-require_relative 'read_line'
+
+AUTO_COMPLETE = %w[echo exit].freeze
+
+Readline.completion_append_character = ' '
+Readline.completion_proc = proc do |str|
+  AUTO_COMPLETE.grep(/^#{Regexp.escape(str)}/)
+end
 
 loop do
-  input = Readline.readline("$ ", true)
+  input = Readline.readline('$ ', true)
   break if input.nil?
 
   Command.for(input.strip).run

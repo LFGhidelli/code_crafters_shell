@@ -1,17 +1,25 @@
-
-require "byebug"
+require 'byebug'
+require 'shellwords'
 
 BUILTINS = %w[echo exit type cmd pwd cd].freeze
 
 class Command
   def self.for(args)
-    cmd, *args = args
+    cmd, *args = Shellwords.split(args)
+
     case cmd
     when 'echo'
       Echo.new(args)
-    # TODO
+    when 'exit'
+      Exit.new(args)
+    when 'pwd'
+      Pwd.new(args)
+    when 'cd'
+      Cd.new(args)
+    when 'type'
+      Type.new(args)
     else
-      UnknownCommand.new(cmd)
+      ExternalCommand.new(cmd, args)
     end
   end
 
@@ -27,36 +35,85 @@ end
 
 class Echo < Command
   def run
-    puts self.args
+    if (idx = args.index('>')) || (idx = args.index('1>'))
+      file = args[idx + 1]
+      content = args[0...idx].join(' ')
+      File.write(file, content + "\n")
+    elsif (idx = args.index('2>'))
+      file = args[idx + 1]
+      puts args[0...idx].join(' ')
+      File.write(file, '')
+    else
+      puts args.join(' ')
+    end
   end
 end
 
-class UnknownCommand < Command
-  def initialize(name)
-    @name = name
+class Pwd < Command
+  def run
+    puts Dir.getwd
+  end
+end
+
+class Cd < Command
+  def run
+    if args.empty? || args.first == '~'
+      Dir.chdir
+    else
+      begin
+        Dir.chdir(args.first)
+      rescue Errno::ENOENT
+        puts "cd: #{args.first}: No such file or directory"
+      end
+    end
+  end
+end
+
+class Exit < Command
+  def run
+    exit args.first.to_i
+  end
+end
+
+class Type < Command
+  def run
+    cmd = args.first
+    return puts("#{cmd} is a shell builtin") if BUILTINS.include?(cmd)
+
+    path = path_to_executable(cmd)
+    return puts("#{cmd} is #{path}") if path
+
+    puts "#{cmd}: not found"
+  end
+end
+
+class ExternalCommand < Command
+  def initialize(cmd, args)
+    @cmd = cmd
+    super(args)
   end
 
   def run
-    puts 
+    if path_to_executable(@cmd)
+      if (idx = args.index('>')) || (idx = args.index('1>'))
+        file = args[idx + 1]
+        cmd_args = args[0...idx]
+        File.open(file, "w") do |f|
+          system(@cmd, *cmd_args, out: f)
+        end
+      elsif (idx = args.index('2>'))
+        file = args[idx + 1]
+        cmd_args = args[0...idx]
+        File.open(file, "w") do |f|
+          system(@cmd, *cmd_args, err: f)
+        end
+      else
+        system(@cmd, *args)
+      end
+    else
+      puts "#{@cmd}: not found"
+    end
   end
-end
-
-
-def type_command(*args)
-  cmd = args[0]
-  return puts("#{cmd} is a shell builtin") if BUILTINS.include?(cmd)
-
-  path = path_to_executable(cmd)
-  return puts("#{cmd} is #{path}") if path
-  puts "#{cmd}: not found"
-end
-
-def echo_command(*args)
-  puts args.join(' ')
-end
-
-def exit_command(*args)
-  exit args.first.to_i # nil.to_i = 0
 end
 
 def path_to_executable(cmd, path_env = ENV['PATH'])
@@ -68,15 +125,7 @@ def path_to_executable(cmd, path_env = ENV['PATH'])
   nil
 end
 
-def pwd_command
-  puts Dir.getwd
-end
-
-def cd_command(*args)
-  # debugger
-end
-
 loop do
   print '$ '
-  Command.for(gets.chomp.split(' ')).run
+  Command.for(gets.chomp).run
 end

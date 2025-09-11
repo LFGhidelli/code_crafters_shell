@@ -8,13 +8,7 @@ require_relative 'echo'
 require_relative 'exit'
 require_relative 'pwd'
 require_relative 'type'
-
-AUTO_COMPLETE = %w[echo exit].freeze
-
-Readline.completion_append_character = " "
-Readline.completion_proc = proc do |str|
-  AUTO_COMPLETE.grep(/^#{Regexp.escape(str)}/)
-end
+require_relative './helpers/read_line'
 
 loop do
   input = Readline.readline("$ ", true)

@@ -1,16 +1,14 @@
 class Echo < Command
   def run
     if (idx = args.index('>>')) || (idx = args.index('1>>'))
-      content = args[0...idx].join(' ')
-      File.open(file(args, idx), "a") { |f| f.puts(content) }
+      File.open(file(args, idx), "a") { |f| f.puts(content(args, idx)) }
     elsif (idx = args.index('>')) || (idx = args.index('1>'))
-      content = args[0...idx].join(' ')
-      File.write(file(args, idx), content + "\n")
+      File.write(file(args, idx), content(args, idx) + "\n")
     elsif (idx = args.index('2>'))
-      puts args[0...idx].join(' ')
+      puts content(args, idx)
       File.write(file(args, idx), '')
     elsif (idx = args.index('2>>'))
-      puts args[0...idx].join(' ')
+      puts content(args, idx)
     else
       puts args.join(' ')
     end

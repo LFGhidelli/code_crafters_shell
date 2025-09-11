@@ -15,6 +15,7 @@ class Echo < Command
     elsif (idx = args.index('2>>'))
       file = args[idx + 1]
       content = args[0...idx].join(' ')
+      puts content
       File.open(file, "a") { |f| f.puts(content) }
     else
       puts args.join(' ')

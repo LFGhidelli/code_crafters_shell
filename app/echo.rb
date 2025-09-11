@@ -1,23 +1,16 @@
 class Echo < Command
   def run
-    # debugger
     if (idx = args.index('>>')) || (idx = args.index('1>>'))
-      file = args[idx + 1]
       content = args[0...idx].join(' ')
-      File.open(file, "a") { |f| f.puts(content) }
+      File.open(file(args, idx), "a") { |f| f.puts(content) }
     elsif (idx = args.index('>')) || (idx = args.index('1>'))
-      file = args[idx + 1]
       content = args[0...idx].join(' ')
-      File.write(file, content + "\n")
+      File.write(file(args, idx), content + "\n")
     elsif (idx = args.index('2>'))
-      file = args[idx + 1]
       puts args[0...idx].join(' ')
-      File.write(file, '')
+      File.write(file(args, idx), '')
     elsif (idx = args.index('2>>'))
-      file = args[idx + 1]
-      content = args[0...idx].join(' ')
-      puts content
-      # File.open(file, "a") { |f| f.puts(content) }
+      puts args[0...idx].join(' ')
     else
       puts args.join(' ')
     end

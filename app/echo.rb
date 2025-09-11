@@ -3,7 +3,7 @@ class Echo < Command
     if (idx = args.index('>>')) || (idx = args.index('1>>'))
       File.open(file(args, idx), 'a') { |f| f.puts(content(args, idx)) }
     elsif (idx = args.index('>')) || (idx = args.index('1>'))
-      File.write(file(args, idx), "#{content(args, idx)}  '\n'")
+      File.write(file(args, idx), "#{content(args, idx)}  \n")
     elsif (idx = args.index('2>'))
       puts content(args, idx)
       File.write(file(args, idx), '')

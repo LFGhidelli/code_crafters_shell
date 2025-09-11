@@ -28,6 +28,12 @@ class ExternalCommands < Command
         File.open(file, 'w') do |f|
           system(@cmd, *cmd_args, err: f)
         end
+      elsif (idx = args.index('2>>'))
+        file = args[idx + 1]
+        cmd_args = args[0...idx]
+        File.open(file, 'a') do |f|
+          system(@cmd, *cmd_args, err: f)
+        end
       else
         system(@cmd, *args)
       end

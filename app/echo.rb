@@ -16,7 +16,6 @@ class Echo < Command
       file = args[idx + 1]
       content = args[0...idx].join(' ')
       File.open(file, "a") { |f| f.puts(content) }
-      puts content
     else
       puts args.join(' ')
     end

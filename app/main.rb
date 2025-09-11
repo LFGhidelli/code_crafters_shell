@@ -1,5 +1,5 @@
 require 'readline'
-require 'byebug'
+# require 'byebug'
 
 require_relative 'command'
 require_relative 'external_commands'
@@ -17,7 +17,7 @@ Readline.completion_proc = proc do |str|
 end
 
 loop do
-input = Readline.readline("$ ", true)
+  input = Readline.readline("$ ", true)
   break if input.nil?
 
   Command.for(input.strip).run

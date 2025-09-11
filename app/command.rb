@@ -1,5 +1,5 @@
 require 'shellwords'
-require 'byebug'
+# require 'byebug'
 
 class Command
   def self.for(args)

@@ -12,6 +12,12 @@ class Echo < Command
       file = args[idx + 1]
       puts args[0...idx].join(' ')
       File.write(file, '')
+    elsif (idx = args.index('2>>'))
+      file = args[idx + 1]
+      cmd_args = args[0...idx]
+      File.open(file, 'a') do |f|
+        system(@cmd, *cmd_args, err: f)
+      end
     else
       puts args.join(' ')
     end

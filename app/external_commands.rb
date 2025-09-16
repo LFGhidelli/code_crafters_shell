@@ -11,20 +11,28 @@ class ExternalCommands < Command
   def run
     if path_to_executable(@cmd)
       if (idx = args.index('>')) || (idx = args.index('1>'))
-        File.open(file(args, idx), 'w') do |f|
-          system(@cmd, content(args, idx), out: f)
+        file = args[idx + 1]
+        cmd_args = args[0...idx]
+        File.open(file, 'w') do |f|
+          system(@cmd, *cmd_args, out: f)
         end
       elsif idx = args.index('>>') || idx = args.index('1>>')
-        File.open(file(args, idx), 'a') do |f|
-          system(@cmd, content(args, idx), out: f)
+        file = args[idx + 1]
+        cmd_args = args[0...idx]
+        File.open(file, 'a') do |f|
+          system(@cmd, *cmd_args, out: f)
         end
       elsif (idx = args.index('2>'))
-        File.open(file(args, idx), 'w') do |f|
-          system(@cmd, content(args, idx), err: f)
+        file = args[idx + 1]
+        cmd_args = args[0...idx]
+        File.open(file, 'w') do |f|
+          system(@cmd, *cmd_args, err: f)
         end
       elsif (idx = args.index('2>>'))
-        File.open(file(args, idx), 'a') do |f|
-          system(@cmd, content(args, idx), err: f)
+        file = args[idx + 1]
+        cmd_args = args[0...idx]
+        File.open(file, 'a') do |f|
+          system(@cmd, *cmd_args, err: f)
         end
       else
         system(@cmd, *args)
@@ -32,15 +40,5 @@ class ExternalCommands < Command
     else
       puts "#{@cmd}: not found"
     end
-  end
-
-  private
-
-  def file(args, index)
-    args[index + 1]
-  end
-
-  def content(args, index)
-    args[0...index]
   end
 end

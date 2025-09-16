@@ -15,7 +15,7 @@ Readline.completion_append_character = ' '
 Readline.completion_proc = proc do |str|
   matches = AUTO_COMPLETE.grep(/^#{Regexp.escape(str)}/)
   if matches.empty?
-    print "\a"   # Bell sound
+    print "\a"
   end
   matches
 end

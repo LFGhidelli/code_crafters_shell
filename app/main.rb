@@ -33,7 +33,7 @@ Readline.completion_append_character = ' '
 Readline.completion_proc = proc do |str|
   matches = AUTO_COMPLETE.grep(/^#{Regexp.escape(str)}/)
 
-  if matches.empty? || match_executable.empty?
+  if matches.empty?
     print "\a"
   end
   matches

@@ -13,8 +13,13 @@ AUTO_COMPLETE = %w[echo exit].freeze
 
 Readline.completion_append_character = ' '
 Readline.completion_proc = proc do |str|
-  AUTO_COMPLETE.grep(/^#{Regexp.escape(str)}/)
+  matches = AUTO_COMPLETE.grep(/^#{Regexp.escape(str)}/)
+  if matches.empty?
+    print "\a"   # Bell sound
+  end
+  matches
 end
+
 
 loop do
   input = Readline.readline('$ ', true)
